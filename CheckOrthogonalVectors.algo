@@ -1,0 +1,32 @@
+PROCEDURE dot_product(VAR v1: ARRAY OF REAL; VAR v2: ARRAY OF REAL; n: INTEGER; VAR ps: REAL)
+VAR
+    i: INTEGER;
+BEGIN
+    ps := 0;
+    FOR i := 0 TO n-1 DO
+        ps := ps + (v1[i] * v2[i]);
+    END_FOR
+END
+
+
+
+ALGORITHM CheckOrthogonalVectors
+VAR
+    n        : INTEGER := 3;               // dimension of vectors
+    v1, v2   : ARRAY[0..2] OF REAL;       // vectors
+    ps       : REAL;
+BEGIN
+    // Example vectors
+    v1 := [1, 0, 0];
+    v2 := [0, 1, 0];
+
+    // Call procedure to calculate dot product
+    dot_product(v1, v2, n, ps);
+
+    // Check if vectors are orthogonal
+    IF ps = 0 THEN
+        Write("Vectors are orthogonal");
+    ELSE
+        Write("Vectors are NOT orthogonal");
+    END_IF
+END
